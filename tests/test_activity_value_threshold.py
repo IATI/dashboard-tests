@@ -53,23 +53,23 @@ class TestActivityValueThreshold(TestCase):
         assert result is False
 
     def test_value_above_threshold_is_assessed(self):
-        result = self.test(self.qualifying_activity(), activity_value=200000)
+        result = self.test(self.qualifying_activity(), activity_value=2000000)
 
         assert result is True
 
     def test_value_above_threshold_still_reports_failure(self):
         result = self.test(self.qualifying_activity(conditions=False),
-                           activity_value=200000)
+                           activity_value=2000000)
 
         assert result is False
 
     def test_value_below_threshold_is_not_relevant(self):
         result = self.test(self.qualifying_activity(conditions=False),
-                           activity_value=50000)
+                           activity_value=500000)
 
         assert result is None
 
     def test_value_exactly_at_threshold_is_assessed(self):
-        result = self.test(self.qualifying_activity(), activity_value=100000)
+        result = self.test(self.qualifying_activity(), activity_value=1000000)
 
         assert result is True

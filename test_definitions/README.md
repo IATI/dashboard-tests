@@ -13,7 +13,7 @@ dimension. File names follow the indicator numbering used in the proposal.
 | 1.4 | Procurement policy | `1_organisation/1.4_procurement_policy.feature` | 6 |
 | 1.5 | Strategy (country/sector or MoU) | `1_organisation/1.5_country_strategy_or_mou.feature` | 7 |
 | 1.6 | Audit | `1_organisation/1.6_audit.feature` | 8 |
-| 1.7 | Organisation budget (1/2/3 years forward) | `1_organisation/1.7_organisation_budget.feature` | 9 |
+| 1.7 | Organisation budget (1/2/3 years forward; previous year for NGOs) | `1_organisation/1.7_organisation_budget.feature` | 9 |
 | 1.8 | Country budgets (1/2/3 years forward) | `1_organisation/1.8_country_budgets.feature` | 10 |
 
 ## 2. Basic fields
@@ -36,25 +36,30 @@ dimension. File names follow the indicator numbering used in the proposal.
 
 ## 3. Financials
 
+3.3 Traceability moved to advanced fields as 4.9 in the Phase 3 methodology, so the
+numbering has a gap. 3.4 keeps its number, because ids are stable.
+
 | # | Indicator | File | ATI test |
 | --- | --- | --- | --- |
 | 3.1 | Commitments | `3_financials/3.1_commitments.feature` | 13 |
 | 3.2 | Disbursements / expenditures | `3_financials/3.2_disbursements_and_expenditures.feature` | 14 |
-| 3.3 | Traceability | `3_financials/3.3_traceability.feature` | — |
 | 3.4 | Project budgets (1/2/3 years forward) | `3_financials/3.4_project_budgets.feature` | 11 |
 
 ## 4. Advanced fields
+
+4.4 Recipient language was removed following the consultation, so the numbering has a
+gap. The numbers of the other indicators have not been changed, because ids are stable.
 
 | # | Indicator | File | ATI test |
 | --- | --- | --- | --- |
 | 4.1 | Contact info | `4_advanced/4.1_contact_info.feature` | 21 |
 | 4.2 | Location (sub-national) | `4_advanced/4.2_location.feature` | 23 |
 | 4.3 | Capital spend | `4_advanced/4.3_capital_spend.feature` | 15 |
-| 4.4 | Recipient language | `4_advanced/4.4_recipient_language.feature` | — |
 | 4.5 | Results | `4_advanced/4.5_results.feature` | 35 |
 | 4.6 | Conditions | `4_advanced/4.6_conditions.feature` | 24 |
 | 4.7 | Organisation identifiers | `4_advanced/4.7_organisation_identifiers.feature` | 30 |
 | 4.8 | Documents | `4_advanced/4.8_documents.feature` | see below |
+| 4.9 | Traceability | `4_advanced/4.9_traceability.feature` | — |
 
 ### 4.8 Documents
 
@@ -84,7 +89,7 @@ Every indicator in the proposal now has a file. Two of them are placeholders tha
 return "not relevant" rather than a result, so they are excluded from scoring until
 they can be written:
 
-- **3.3 Traceability** — the proposal redefines this as *"the % of this
+- **4.9 Traceability** (formerly 3.3) — the proposal redefines this as *"the % of this
   organisation's spend which is traceable to downstream partners"*: a spend-weighted
   figure for the whole publisher, not a per-activity pass or fail, so it cannot come
   from a test in this repository. The direction depends on the publisher's
@@ -132,27 +137,36 @@ they can be written:
   scoped by `And the activity is current`, so as things stand 4.7 would be measured
   over a different population from the rest of the framework — counting
   organisations from activities that closed years ago. The same question applies to
-  the traceability figures behind 3.3, which have not been checked.
-- **Publisher-type exclusions on 1.3 to 1.8 are not implemented.** The Organisation
-  component carries notes [1], [2] and [3]: INGOs and NGOs excluded from 1.3, 1.4,
-  1.5 and 1.8; NGOs excluded from 1.6; and NGOs assessed on the previous year rather
-  than forward projections for 1.7. None of this is expressed, so every NGO publisher
-  is currently marked down on indicators the proposal says should not apply to them.
-  They can be written as ordinary guards on `reporting-org/@type`, which both
-  `iati-activity` and `iati-organisation` carry, with no change to the runner. 1.7 is
-  the awkward one: it needs two scenarios with complementary guards and a
-  backward-looking `Then` step that does not exist yet.
+  the traceability figures behind 4.9, which have not been checked.
+## Rules by type of organisation
+
+The Phase 3 methodology applies some organisation tests differently to two groups.
+They are written as ordinary guards on `reporting-org`, which both `iati-activity`
+and `iati-organisation` carry, with no change to the runner. A guard that does not
+match makes the result "not relevant", so the test is left out of the average.
+
+| Indicator | NGOs (types 21 to 24) | WHO, FAO, ILO, UNESCO, UNIDO |
+| --- | --- | --- |
+| 1.3 Allocation policy | Not assessed | As everyone else |
+| 1.4 Procurement policy | Not assessed | As everyone else |
+| 1.5 Country strategy or MoU | Not assessed (to be applied in IATI-Stats) | As everyone else |
+| 1.7 Organisation budget | Previous year only (1.7.4) | Years 1 and 2 only |
+| 1.8 Country budgets | Not assessed (to be applied in IATI-Stats) | Years 1 and 2 only (to be applied in IATI-Stats) |
+
+1.5 and 1.8 are calculated in IATI-Stats, so their rules have to be applied there. That
+is not done yet: https://github.com/IATI/IATI-Stats/issues/207 is open, and until it
+is closed both indicators assess NGOs and the five agencies like everyone else. The
+list of five agencies is in
+`1_organisation/1.7_organisation_budget.feature` and has to be kept in step with the
+one in IATI-Stats. They are named by identifier because they share organisation type
+40 with every other multilateral.
 
 ## Open questions
 
-- **What the thresholds should be.** Six tests are restricted to larger projects —
-  4.6 Conditions, and documents 4.8.2 conditions, 4.8.3 tender, 4.8.4 contract,
-  4.8.6 impact appraisal and 4.8.7 performance and evaluation. All six currently use
-  a provisional 100,000 USD, which is a placeholder rather than a proposal: the
-  proposal says only that the figure "would need to be consulted on". Worth settling
-  both the figure and whether one figure suits all six — a project performance and
-  evaluation document is a heavier ask of a publisher than a budget document, so they
-  may not warrant the same cut-off.
+- **Thresholds for tender and contract documents.** The Phase 3 methodology sets
+  USD 1 million for conditions (4.6 and 4.8.2) and evaluations (4.8.7), and USD 100
+  million for impact appraisals (4.8.6). It does not mention tender (4.8.3) or
+  contract (4.8.4) documents, which keep the earlier provisional USD 100,000.
 - **Documents and organisation files.** The proposal notes that the document types
   assessed are those used by the ATI for government donors, and that further
   consultation is needed on which documents are relevant for other organisation types.
@@ -176,8 +190,9 @@ they can be written:
   "not relevant" for every input. Note that this is indistinguishable, in the result,
   from a genuine publisher-type exclusion.
 - Indicators the proposal restricts to larger projects carry the guard
-  `And the activity value is at least 100000 USD`. The figure is a provisional
-  placeholder: the proposal says the threshold "would need to be consulted on".
+  `And the activity value is at least <amount> USD`. The amounts are USD 1 million
+  for conditions and evaluations and USD 100 million for impact appraisals; tender
+  and contract documents keep a provisional USD 100,000.
   The activity's value is expected to be calculated for the whole activity in
   advance, in USD, and passed to the runner as `activity_value` — working it out
   needs currency conversion and a decision about which transactions count, neither
@@ -187,16 +202,16 @@ they can be written:
   `tests/test_activity_value_threshold.py`, which pins down the behaviour with and
   without a value so it is not changed by accident.
 - `` `X` is present `` guards a scenario on an element actually being there, so an
-  indicator applies only where what it depends on exists: 4.4 uses it to filter out
-  activities with no recipient country rather than failing them, and 2.9 uses it to
+  indicator applies only where what it depends on exists: 2.9 uses it to
   validate country and region codes against their two separate codelists without
   marking down an activity that uses only one of the two. It is registered
   before the more general `` `X` is <const> `` step, because whichever pattern is
   registered first wins and `is present` would otherwise be read as a comparison
   against the literal string "present".
 - Reference data that a test needs in line lives in `data/`, with its provenance in
-  `data/README.md`. At present that is only the country-to-official-language map used
-  by 4.4, vendored from IATI Stats and overridable by passing `country_languages`.
+  `data/README.md`. At present that is only the country-to-official-language map that
+  was used by 4.4 Recipient language. The indicator has been removed; the map and its
+  step are kept in case a narrower version of the test is wanted later.
 - `current_data.feature` defines the "activity is current" precondition shared by most
   activity-level tests. It is implemented in `step_definitions.py` rather than composed
   from the feature file.

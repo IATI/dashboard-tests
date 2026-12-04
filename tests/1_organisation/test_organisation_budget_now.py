@@ -76,7 +76,9 @@ class TestTotalOrgBudgetNow(TestCase):
         </iati-organisation>
         '''
 
-        expected_results = [True, True, False]
+        # No reporting-org type is given, so the fourth scenario (previous year,
+        # NGOs only) is not relevant.
+        expected_results = [True, True, False, None]
         for test in self.feature.tests:
             activity = etree.fromstring(xml)
             expected_result = expected_results.pop(0)
