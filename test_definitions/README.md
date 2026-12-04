@@ -36,11 +36,13 @@ dimension. File names follow the indicator numbering used in the proposal.
 
 ## 3. Financials
 
+3.3 Traceability moved to advanced fields as 4.9 in the Phase 3 methodology, so the
+numbering has a gap. 3.4 keeps its number, because ids are stable.
+
 | # | Indicator | File | ATI test |
 | --- | --- | --- | --- |
 | 3.1 | Commitments | `3_financials/3.1_commitments.feature` | 13 |
 | 3.2 | Disbursements / expenditures | `3_financials/3.2_disbursements_and_expenditures.feature` | 14 |
-| 3.3 | Traceability | `3_financials/3.3_traceability.feature` | — |
 | 3.4 | Project budgets (1/2/3 years forward) | `3_financials/3.4_project_budgets.feature` | 11 |
 
 ## 4. Advanced fields
@@ -57,6 +59,7 @@ gap. The numbers of the other indicators have not been changed, because ids are 
 | 4.6 | Conditions | `4_advanced/4.6_conditions.feature` | 24 |
 | 4.7 | Organisation identifiers | `4_advanced/4.7_organisation_identifiers.feature` | 30 |
 | 4.8 | Documents | `4_advanced/4.8_documents.feature` | see below |
+| 4.9 | Traceability | `4_advanced/4.9_traceability.feature` | — |
 
 ### 4.8 Documents
 
@@ -86,7 +89,7 @@ Every indicator in the proposal now has a file. Two of them are placeholders tha
 return "not relevant" rather than a result, so they are excluded from scoring until
 they can be written:
 
-- **3.3 Traceability** — the proposal redefines this as *"the % of this
+- **4.9 Traceability** (formerly 3.3) — the proposal redefines this as *"the % of this
   organisation's spend which is traceable to downstream partners"*: a spend-weighted
   figure for the whole publisher, not a per-activity pass or fail, so it cannot come
   from a test in this repository. The direction depends on the publisher's
@@ -134,7 +137,7 @@ they can be written:
   scoped by `And the activity is current`, so as things stand 4.7 would be measured
   over a different population from the rest of the framework — counting
   organisations from activities that closed years ago. The same question applies to
-  the traceability figures behind 3.3, which have not been checked.
+  the traceability figures behind 4.9, which have not been checked.
 ## Rules by type of organisation
 
 The Phase 3 methodology applies some organisation tests differently to two groups.
