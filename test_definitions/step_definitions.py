@@ -346,7 +346,9 @@ def then_at_least_x_chars(xml, xpath_expression, reqd_chars, **kwargs):
     return xml
 
 
-@given(r'`([^`]+)` is one of ((?:\w+, )*\w+ or \w+)')
+# Constants may contain hyphens as well as letters, digits and underscores, so that
+# organisation identifiers such as XM-DAC-41302 can be listed.
+@given(r'`([^`]+)` is one of ((?:[\w-]+, )*[\w-]+ or [\w-]+)')
 def given_is_one_of_consts(xml, xpath_expression, consts, **kwargs):
     consts_list = re.split(r', | or ', consts)
     vals = xml.xpath(xpath_expression)
@@ -367,7 +369,7 @@ def given_is_one_of_consts(xml, xpath_expression, consts, **kwargs):
     raise StepException(msg)
 
 
-@given(r'`([^`]+)` is not any of ((?:\w+, )*\w+ or \w+)')
+@given(r'`([^`]+)` is not any of ((?:[\w-]+, )*[\w-]+ or [\w-]+)')
 def given_is_not_one_of_consts(xml, xpath_expression, consts, **kwargs):
     consts_list = re.split(r', | or ', consts)
     vals = xml.xpath(xpath_expression)
@@ -595,6 +597,31 @@ def then_is_available_x_years_forward(xml, xpath_expression,
         if budget_end >= future_date:
             if budget_end <= future_plus_oneyear:
                 return xml
+
+    msg = 'Failed'
+    raise StepException(msg)
+
+
+# The backward-looking counterpart of "should be available 1 year forward", used for
+# publishers that are assessed on the year just gone rather than on forward budgets.
+# "1 year forward" accepts a budget whose period ends in the 365 days from today;
+# this accepts one whose period ended in the 365 days before today.
+@then(r'`([^`]+)` should be available for the previous year')
+def then_is_available_previous_year(xml, xpath_expression, **kwargs):
+    budgets = xml.xpath(xpath_expression)
+    today = mkdate(kwargs.get('today'), default=date.today())
+    one_year_ago = today - timedelta(days=365)
+
+    for budget in budgets:
+        try:
+            budget_end_str = budget.find('period-end').get('iso-date')
+        except AttributeError:
+            continue
+        budget_end = mkdate(budget_end_str)
+        if budget_end is None:
+            continue
+        if one_year_ago <= budget_end < today:
+            return xml
 
     msg = 'Failed'
     raise StepException(msg)

@@ -195,3 +195,39 @@ class TestSubNational(TestCase):
         result = self.test(activity, codelists=self.codelists)
 
         assert result is True
+
+
+class TestActivityScope(TestCase):
+    def setUp(self):
+        self.FILEPATH = dirname(realpath(__file__))
+        steps_path = join(self.FILEPATH, '..', '..', 'test_definitions',
+                          'step_definitions.py')
+        feature_path = join(self.FILEPATH, '..', '..', 'test_definitions',
+                            '4_advanced', '4.2_location.feature')
+
+        tester = BDDTester(steps_path)
+        self.feature = tester.load_feature(feature_path)
+        self.codelists = {'GeographicVocabulary': ['A1', 'A2', 'A3', 'A4', 'G1', 'G2']}
+
+    def run_both(self, scope_xml):
+        xml = '''
+        <iati-activity>
+          <activity-status code="2"/>
+          {}
+        </iati-activity>
+        '''.format(scope_xml)
+        activity = etree.fromstring(xml)
+        return [test(activity, codelists=self.codelists) for test in self.feature.tests]
+
+    def test_not_expected_above_sub_national_scope(self):
+        for code in ['1', '2', '3', '4']:
+            results = self.run_both('<activity-scope code="{}"/>'.format(code))
+            assert results == [None, None], code
+
+    def test_expected_at_sub_national_scope(self):
+        for code in ['5', '6', '7', '8']:
+            results = self.run_both('<activity-scope code="{}"/>'.format(code))
+            assert results == [False, False], code
+
+    def test_expected_when_scope_is_missing(self):
+        assert self.run_both('') == [False, False]
