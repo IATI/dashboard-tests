@@ -150,6 +150,7 @@ match makes the result "not relevant", so the test is left out of the average.
 | 1.3 Allocation policy | Not assessed | As everyone else |
 | 1.4 Procurement policy | Not assessed | As everyone else |
 | 1.5 Country strategy or MoU | Not assessed (to be applied in IATI-Stats) | As everyone else |
+| 1.6 Audit | Not assessed | As everyone else |
 | 1.7 Organisation budget | Previous year only (1.7.4) | Years 1 and 2 only |
 | 1.8 Country budgets | Not assessed (to be applied in IATI-Stats) | Years 1 and 2 only (to be applied in IATI-Stats) |
 

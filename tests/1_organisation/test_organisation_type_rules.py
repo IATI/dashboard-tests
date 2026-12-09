@@ -33,14 +33,15 @@ def budget(start, end):
     return xml.format(start, end)
 
 
-class TestPoliciesNotAssessedForNGOs(TestCase):
-    """1.3 Allocation policy and 1.4 Procurement policy are not assessed for NGOs
-    (organisation types 21 to 24)."""
+class TestDocumentsNotAssessedForNGOs(TestCase):
+    """1.3 Allocation policy, 1.4 Procurement policy and 1.6 Audit are not assessed
+    for NGOs (organisation types 21 to 24)."""
 
     def setUp(self):
         self.tests = [
             load('1.3_allocation_policy.feature').tests[0],
             load('1.4_procurement_policy.feature').tests[0],
+            load('1.6_audit.feature').tests[0],
         ]
 
     def test_ngo_types_are_not_relevant(self):
@@ -58,7 +59,8 @@ class TestPoliciesNotAssessedForNGOs(TestCase):
             assert test(org_file()) is False
 
     def test_document_still_passes_for_other_types(self):
-        expected = [('B04', self.tests[0]), ('B05', self.tests[1])]
+        expected = [('B04', self.tests[0]), ('B05', self.tests[1]),
+                    ('B06', self.tests[2])]
         for code, test in expected:
             body = ('<document-link><category code="{}"/></document-link>'
                     .format(code))
