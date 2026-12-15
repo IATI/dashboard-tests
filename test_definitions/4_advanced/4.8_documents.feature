@@ -7,8 +7,10 @@
 # mean over features, so eight separate files gave documents eight fourteenths of the
 # advanced fields component instead of one eighth.
 #
-# Several scenarios are restricted to larger projects. The 100,000 USD figure is a
-# provisional placeholder - see the threshold convention in ../README.md.
+# Several scenarios are restricted to larger projects. Phase 3 methodology: conditions
+# and evaluation documents are expected over USD 1 million, and impact appraisals over
+# USD 100 million. Tender and contract documents keep the earlier provisional figure of
+# USD 100,000, which the Phase 3 methodology does not change - see ../README.md.
 @iati-activity
 Feature: Documents
 
@@ -29,7 +31,7 @@ Feature: Documents
      And the activity is current
      And `activity-status/@code` is one of 2, 3 or 4
      And `default-aid-type/@code` is one of A01, A02, C01 or F01
-     And the activity value is at least 100000 USD
+     And the activity value is at least 1000000 USD
      Then `document-link/category[@code="A04"]` should be present
 
   # 4.8.3 - ATI test 31
@@ -71,7 +73,7 @@ Feature: Documents
      And `activity-status/@code` is one of 2, 3 or 4
      And `default-aid-type/@code` is not any of A01, A02, B01, B02, B03, B04, D01, D02, E01, E02, F01, H01, H02, H03, H04, H05 or G01
      And `transaction/aid-type/@code` is not any of A01, A02, B01, B02, B03, B04, D01, D02, E01, E02, F01, H01, H02, H03, H04, H05 or G01
-     And the activity value is at least 100000 USD
+     And the activity value is at least 100000000 USD
      Then `document-link/category[@code="A01"]` should be present
 
   # 4.8.7 - ATI test 34. Thresholded because the introduction to proposal 4.8 uses
@@ -83,7 +85,7 @@ Feature: Documents
      And the activity is current
      And `default-aid-type/@code` is not G01
      And either `document-link/category[@code="A07"]` is present, or `activity-status/@code` is one of 3 or 4
-     And the activity value is at least 100000 USD
+     And the activity value is at least 1000000 USD
      Then `document-link/category[@code="A07"]` should be present
 
   # 4.8.8 - ATI test 35

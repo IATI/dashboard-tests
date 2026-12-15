@@ -87,7 +87,8 @@ class TestTotalOrganisationBudget(TestCase):
         </iati-organisation>
         '''
 
-        for test in self.feature.tests:
+        # The three forward scenarios; the fourth is for NGOs only.
+        for test in self.feature.tests[:3]:
             activity = etree.fromstring(xml)
             result = test(activity, today=self.today)
 
